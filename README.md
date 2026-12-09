@@ -36,7 +36,7 @@ The red points in (a)–(c) give the distance from $x^{(k)}$ to $\operatorname{F
 `run_experiments()` returns one NumPy array per trajectory. Array index `k` is the iteration number, including the starting point at `k = 0`. For example, in Python at the repository root, run
 
 ```python
-from projection_algorithms_new import run_experiments
+from cone_dr_experiments import run_experiments
 
 distances = run_experiments()
 print({panel: len(values) for panel, values in distances.items()})
