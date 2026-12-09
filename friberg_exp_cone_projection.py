@@ -1,6 +1,6 @@
 """
 This file is a Python translation of the Julia code for projecting onto the exponential cone, originally from Friberg's implementation. It includes safe exponentiation, heuristic projections, exact projections under a given rho, and root-finding methods. The code also provides utility functions for error reporting and testing. 
-The translation has been performed with the assistance of ChatGPT; the original Julia code can be found at https://github.com/JuliaOpt/COSMO.jl/blob/master/src/cones/exponential.jl.
+The translation has been performed with the assistance of ChatGPT; the original Julia code can be found at https://github.com/HFriberg/projection.
 """
 
 import math
