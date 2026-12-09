@@ -1,6 +1,6 @@
 # Douglas–Rachford experiments for conic feasibility
 
-This repository contains the code for the numerical experiments from *From error bound to convergence rates: a Douglas-Rachford story* by Scott B. Lindstrom, Bruno F. Lourenço, Tianxiang Liu, and Liam A. Walsh. The five-panel output figure compares distances along four Douglas–Rachford trajectories with reference convergence rates. Each run applies the method to finding a point in $H\cap K$, where $H$ is a supporting plane of the cone $K\subseteq\mathbb{R}^3$.
+This repository contains the code for the numerical experiments from *On convergence rates from error bounds for Douglas-Rachford splitting* by Scott B. Lindstrom, Bruno F. Lourenço, Tianxiang Liu, and Liam A. Walsh. The five-panel output figure compares distances along four Douglas–Rachford trajectories with reference convergence rates. Each run applies the method to finding a point in $H\cap K$, where $H$ is a supporting plane of the cone $K\subseteq\mathbb{R}^3$.
 
 ## Reproduce the figure
 
