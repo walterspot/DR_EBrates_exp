@@ -43,6 +43,6 @@ print({panel: len(values) for panel, values in distances.items()})
 # {'a': 44, 'b': 31, 'c': 31, 'de': 101}
 ```
 
-To change an initial point, supporting plane, or iteration count, edit `run_experiments()`. The function `make_figure()` defines the comparison curves and panel layout. Both are in [projection_algorithms_new.py](projection_algorithms_new.py).
+To change an initial point, supporting plane, or iteration count, edit `run_experiments()`. The function `make_figure()` defines the comparison curves and panel layout. Both are in [cone_dr_experiments.py](cone_dr_experiments.py).
 
 The numerical cone projections use CVXPY with Clarabel. Exponential-cone projections set the absolute duality-gap tolerance to $10^{-12}$. Run `python cone_projections.py` to print three sample projections, or add `--plot` to display a projection onto $K_5$ in three dimensions. The projection routines and examples are in [cone_projections.py](cone_projections.py).
