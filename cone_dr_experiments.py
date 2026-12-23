@@ -82,7 +82,7 @@ def douglas_rachford_operator(point, setA, setB):
     return next_point
     
 
-def alternating_projections_operator(point, setA, setB:
+def alternating_projections_operator(point, setA, setB):
     """Apply P_B P_A."""
     proj_a = setA.project(point)
     proj_b = setB.project(proj_a)
