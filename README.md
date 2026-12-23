@@ -27,9 +27,9 @@ Each step applies $T_{H,K}=\tfrac12(I+R_K R_H)$, where $R_C=2P_C-I$ and $P_C$ is
 | (d) | $K_{\exp}$, $y=0$ (flat face) | $(0.01,0,1)$ | 1–100 | $\sqrt{k}\,b^{-\sqrt{k}}$, $b\in\{10,20,50\}$ |
 | (e) | Same trajectory as (d) | $(0.01,0,1)$ | 1–100 | $d_1 k^{-\rho}$, $\rho\in\{0.1,0.5,1\}$ |
 
-The red points in (a)–(c) give the distance from $x^{(k)}$ to $\operatorname{Fix}T_{H,K}$. Panel (c) begins at $k=2$ because $\log 1=0$.
+The red points in (a)–(c) give the distance from $x^{(k)}$ to $\mathrm{Fix}T_{H,K}$. Panel (c) begins at $k=2$ because $\log 1=0$.
 
-**Distance plotted in (d) and (e).** The red points give $d_k=\operatorname{dist}(x^{(k)},D)$ for $D=\{0\}\times[0,\infty)^2$. Both legends label this quantity as distance to $\operatorname{Fix}T_{H,K}$. For $H=\{y=0\}$, the full fixed-point set is $(-\infty,0]\times[0,\infty)^2$, and $D$ is its section at $x=0$. 
+**Distance plotted in (d) and (e).** The red points give $d_k=\mathrm{dist}(x^{(k)},D)$ for $D=\{0\}\times[0,\infty)^2$. Both legends label this quantity as distance to $\mathrm{Fix}T_{H,K}$. For $H=\{y=0\}$, the full fixed-point set is $(-\infty,0]\times[0,\infty)^2$, and $D$ is its section at $x=0$. 
 
 ## Inspect the numerical results
 
