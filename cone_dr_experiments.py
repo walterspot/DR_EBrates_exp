@@ -74,8 +74,6 @@ def reflect(point, shape):
 
 def douglas_rachford_operator(point, setA, setB):
     """Apply T_{A,B} = (Id + R_B R_A)/2. The experiments use A = H and B = K.
-
-    With mode="multi", also return the intermediate points in evaluation order.
     """
     proj_a, refl_a = reflect(point, setA)
     proj_b, refl_b = reflect(refl_a, setB)
@@ -84,7 +82,7 @@ def douglas_rachford_operator(point, setA, setB):
 
 
 def alternating_projections_operator(point, setA, setB):
-    """Apply P_B P_A. With mode="multi", return both projected points."""
+    """Apply P_B P_A."""
     proj_a = setA.project(point)
     proj_b = setB.project(proj_a)
    
