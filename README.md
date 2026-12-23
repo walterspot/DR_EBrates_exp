@@ -22,10 +22,10 @@ Each step applies $T_{H,K}=\tfrac12(I+R_K R_H)$, where $R_C=2P_C-I$ and $P_C$ is
 | Panel | Cone and supporting plane | Initial point $x^{(0)}$ | Plotted iterations $k$ | Comparison curves |
 | --- | --- | --- | --- | --- |
 | (a) | $K_3$, tangent at $(1,1,\sqrt[3]{2})$ | $(10,1,1)$ | 1–43 | $a k^{-1/2}$, $a\in\{1,0.5,0.2\}$ |
-| (b) | $K_3$, tangent at $(1,0,1)$ | $(10,1,1)$ | 1–30 | $a k^{-1/4}$, $a\in\{1,0.5,0.2\}$ |
-| (c) | $K_{\exp}$, $z=0$ (exceptional ray) | $(10,12,-30)$ | 2–30 | $a/\log k$, $a\in\{1,0.5\}$ |
-| (d) | $K_{\exp}$, $y=0$ (flat face) | $(0.01,0,1)$ | 1–100 | $\sqrt{k}\,b^{-\sqrt{k}}$, $b\in\{10,20,50\}$ |
-| (e) | Same trajectory as (d) | $(0.01,0,1)$ | 1–100 | $d_1 k^{-\rho}$, $\rho\in\{0.1,0.5,1\}$ |
+| (b) | $K_3$, tangent at $(1,0,1)$ | $(10,1,1)$ | 1–10 000 | $a k^{-1/4}$, $a\in\{1,0.5,0.2\}$ |
+| (c) | $K_{\exp}$, $z=0$ (exceptional ray) | $(10,12,-30)$ | 2–10 000 | $a/\log k$, $a\in\{1,0.5\}$ |
+| (d) | $K_{\exp}$, $y=0$ (flat face) | $(0.01,0,10 000)$ | 1–26 | $\sqrt{k}\,b^{-\sqrt{k}}$, $b\in\{10,20,50\}$ |
+| (e) | Same trajectory as (d) | $(0.01,0,10 000)$ | 1–26 | $d_1 k^{-\rho}$, $\rho\in\{0.1,0.5,1\}$ |
 
 The red points in (a)–(c) give the distance from $x^{(k)}$ to $\mathrm{Fix}T_{H,K}$. Panel (c) begins at $k=2$ because $\log 1=0$.
 
