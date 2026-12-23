@@ -147,7 +147,7 @@ def run_experiments():
         p=3, boundary_xy=(1, 1), initial_point=start, num_iterations=43
     )
     axial = p_cone_distances(
-        p=3, boundary_xy=(1, 0), initial_point=start, num_iterations=30
+        p=3, boundary_xy=(1, 0), initial_point=start, num_iterations=10000
     )
 
     e1, e2, e3 = np.eye(3)
@@ -159,7 +159,7 @@ def run_experiments():
         cone=exponential,
         target=OrthogonalRayCone(-e1, e3),
         initial_point=(10, 12, -30),
-        num_iterations=30,
+        num_iterations=10000,
     )
 
     # Exponential cone, panels (b) and (c). H = {y = 0} exposes the flat face.
@@ -167,8 +167,8 @@ def run_experiments():
         plane=LinearSubspace([e1, e3]),
         cone=exponential,
         target=OrthogonalRayCone(e3, e2),
-        initial_point=(0.01, 0, 1),
-        num_iterations=100,
+        initial_point=(0.01, 0, 10000),
+        num_iterations=26,
     )
     return {"a": diagonal, "b": axial, "c": exceptional, "de": flat}
 
