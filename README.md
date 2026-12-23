@@ -1,6 +1,6 @@
 # Douglas–Rachford experiments for conic feasibility
 
-This repository contains the code for the numerical experiments from *On convergence rates from error bounds for Douglas-Rachford splitting* by Scott B. Lindstrom, Bruno F. Lourenço, Tianxiang Liu, and Liam A. Walsh. The five-panel output figure compares distances along four Douglas–Rachford trajectories with reference convergence rates. Each run applies the method to finding a point in $H\cap K$, where $H$ is a supporting plane of the cone $K\subseteq\mathbb{R}^3$.
+This repository contains the code for the numerical experiments from *On convergence rates from error bounds for Douglas-Rachford splitting for a cone and a hyperplane* by Scott B. Lindstrom, Bruno F. Lourenço, Tianxiang Liu, and Liam A. Walsh. The five-panel output figure compares distances along four Douglas–Rachford trajectories with reference convergence rates. Each run applies the method to finding a point in $H\cap K$, where $H$ is a supporting plane of the cone $K\subseteq\mathbb{R}^3$.
 
 ## Reproduce the figure
 
@@ -13,8 +13,14 @@ python -m pip install -r requirements.txt
 python cone_dr_experiments.py --output convergence.pdf
 ```
 
-This writes `convergence.pdf` in the current directory and works in a headless session. To display the figure interactively, run `python cone_dr_experiments.py`. To save a PNG, use `--output convergence.png`. All four runs use fixed initial points and problem data defined in the script.
+The script appends the panel letters to the requested filename and saves two single-row figures in the current directory.
 
+| Output file | Panels, left to right | Cone |
+| --- | --- | --- |
+| `convergence_ab.pdf` | (a), (b) | $K_3$ |
+| `convergence_cde.pdf` | (c), (d), (e) | $K_{\exp}$ |
+
+Use `--output convergence.png` to save both figures as PNGs. To display both figures interactively, run `python cone_dr_experiments.py`. All four runs use fixed initial points and problem data defined in the script.
 ## Experiments
 
 Each step applies $T_{H,K}=\tfrac12(I+R_K R_H)$, where $R_C=2P_C-I$ and $P_C$ is the Euclidean projector onto $C$. In the code's coordinate order, $K_3$ is the epigraph of $(x,y)\mapsto\lVert(x,y)\rVert_3$, with height $z$. The closed exponential cone $K_{\exp}$ is the closure of $\{(x,y,z)\mid y>0,\ y\exp(x/y)\le z\}$.
@@ -41,8 +47,10 @@ from cone_dr_experiments import run_experiments
 distances = run_experiments()
 print({panel: len(values) for panel, values in distances.items()})
 # {'a': 44, 'b': 31, 'c': 31, 'de': 101}
+
+fig_ab, fig_cde = make_figures(distances)
 ```
 
-To change an initial point, supporting plane, or iteration count, edit `run_experiments()`. The function `make_figure()` defines the comparison curves and panel layout. Both are in [cone_dr_experiments.py](cone_dr_experiments.py).
+To change an initial point, supporting plane, or iteration count, edit `run_experiments()`. The constant `PANEL_SIZE_INCHES` controls the width and height of each plotting area in both figures. See [cone_dr_experiments.py](cone_dr_experiments.py).
 
 The numerical cone projections use CVXPY with Clarabel. Exponential-cone projections set the absolute duality-gap tolerance to $10^{-12}$. Run `python cone_projections.py` to print three sample projections, or add `--plot` to display a projection onto $K_5$ in three dimensions. The projection routines and examples are in [cone_projections.py](cone_projections.py).
