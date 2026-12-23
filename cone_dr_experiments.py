@@ -1,4 +1,4 @@
-"""Reproduce the five-panel Douglas–Rachford convergence figure.
+"""Reproduce the two Douglas–Rachford convergence figures.
 
 Run these commands from the directory containing the scripts using Python 3.13.1.
 
@@ -6,17 +6,16 @@ Run these commands from the directory containing the scripts using Python 3.13.1
     python cone_dr_experiments.py
     python cone_dr_experiments.py --output convergence.pdf
 
-The second command displays the figure. The third saves it. For access to
-the numerical data, import run_experiments() and index each returned array
-by the iteration number k, starting at k = 0.
+The second command displays both figures. The third saves panels (a, b)
+in convergence_ab.pdf and panels (c, d, e) in convergence_cde.pdf.
+For the numerical data, import run_experiments() and index each returned
+array by the iteration number k, starting at k = 0.
 
 There are four trajectories. Panels (a) and (b) use two supporting planes
 of the 3-cone. Panel (c) uses the exceptional ray of the exponential cone.
 Panels (d) and (e) use its flat face and share the same distance history.
 The precise distance measured in those last two panels is documented in
 run_experiments().
-
-Note that here we use the coordinate ordering (x,y,z) whereas the paper uses the coordinate ordering (z,x,y).
 """
 
 import argparse
@@ -79,16 +78,16 @@ def douglas_rachford_operator(point, setA, setB):
     proj_a, refl_a = reflect(point, setA)
     proj_b, refl_b = reflect(refl_a, setB)
     next_point = 0.5 * (refl_b + point)
+   
     return next_point
+    
 
-
-def alternating_projections_operator(point, setA, setB):
-    """Apply P_B P_A"""
+def alternating_projections_operator(point, setA, setB:
+    """Apply P_B P_A."""
     proj_a = setA.project(point)
     proj_b = setB.project(proj_a)
     return proj_b
-   
-
+    
 
 def distance_history(
     plane,
@@ -138,13 +137,13 @@ def run_experiments():
     when an iterate has x < 0.
     """
     # (a, b) The contact points have horizontal coordinates (1, 1) and (1, 0).
-    # The corresponding error-bound exponents are 1/2 and 1/3.
+    # The corresponding geometric error-bound exponents are 1/2 and 1/3.
     start = (10, 1, 1)
     diagonal = p_cone_distances(
         p=3, boundary_xy=(1, 1), initial_point=start, num_iterations=43
     )
     axial = p_cone_distances(
-        p=3, boundary_xy=(1, 0), initial_point=start, num_iterations=10000
+        p=3, boundary_xy=(1, 0), initial_point=start, num_iterations=1000
     )
 
     e1, e2, e3 = np.eye(3)
@@ -156,7 +155,7 @@ def run_experiments():
         cone=exponential,
         target=OrthogonalRayCone(-e1, e3),
         initial_point=(10, 12, -30),
-        num_iterations=10000,
+        num_iterations=1000,
     )
 
     # (d, e) H = {y = 0} exposes the whole flat face.
@@ -170,7 +169,32 @@ def run_experiments():
     return {"a": diagonal, "b": axial, "c": exceptional, "de": flat}
 
 
+# Each plotting area has the same dimensions as in the original five-panel grid.
+PANEL_SIZE_INCHES = (3.61, 2.86)
+FIGURE_DPI = 100
 DISTANCE_LABEL = r"$\mathrm{dist}(x^{(k)}, \operatorname{Fix} T_{H,K})$"
+
+
+def _panel_row(columns):
+    """Create a row with fixed panel dimensions and space for axis labels."""
+    panel_width, panel_height = PANEL_SIZE_INCHES
+    # Measure margins and gaps in inches so both figures use the same scale.
+    left, right, bottom, top = 0.65, 0.20, 0.60, 0.40
+    gap = 0.75
+    width = left + columns * panel_width + (columns - 1) * gap + right
+    height = bottom + panel_height + top
+
+    figure, axes = plt.subplots(
+        1, columns, figsize=(width, height), dpi=FIGURE_DPI, layout="none"
+    )
+    figure.subplots_adjust(
+        left=left / width,
+        right=1 - right / width,
+        bottom=bottom / height,
+        top=1 - top / height,
+        wspace=gap / panel_width,
+    )
+    return figure, axes
 
 
 def _plot_distances(ax, panel, distances, first_k=1):
@@ -181,10 +205,9 @@ def _plot_distances(ax, panel, distances, first_k=1):
     return k
 
 
-def make_figure(histories):
-    """Draw the publication panels from the four arrays returned by run_experiments()."""
-    figure, ((ax_a, ax_b), (ax_c, unused), (ax_d, ax_e)) = plt.subplots(3, 2)
-    unused.set_visible(False)
+def _draw_panels(histories, axes):
+    """Draw the distance histories and comparison curves in panel order."""
+    ax_a, ax_b, ax_c, ax_d, ax_e = axes
 
     # (a, b) Compare with a * k^(-1/q), with q = 2 and q = 4, respectively.
     for ax, panel, q in [(ax_a, "a", 2), (ax_b, "b", 4)]:
@@ -214,30 +237,70 @@ def make_figure(histories):
         curve = flat[1] * np.float_power(k, exponent)
         ax_e.loglog(k, curve, label=rf"$0.01 k^{{{exponent:g}}}$")
 
+
+def make_figures(histories):
+    """Return the p-cone figure (a, b) and the exponential-cone figure (c, d, e)."""
+    p_figure, p_axes = _panel_row(2)
+    exp_figure, exp_axes = _panel_row(3)
+    axes = (*p_axes, *exp_axes)
+    _draw_panels(histories, axes)
+    for ax in axes:
+        ax.set_xlabel("Iteration number $k$")
+    # A compact legend keeps the lowest comparison curve in (b) visible.
+    for ax in p_axes:
+        ax.legend(
+            loc="lower left",
+            ncols=2,
+            fontsize=8,
+            handlelength=1.2,
+            handletextpad=0.5,
+            columnspacing=0.8,
+            labelspacing=0.2,
+            borderpad=0.3,
+        )
+    for ax in exp_axes:
+        ax.legend()
+    return p_figure, exp_figure
+
+
+def make_figure(histories):
+    """Retain the original combined layout for callers that expect one figure."""
+    figure, ((ax_a, ax_b), (ax_c, unused), (ax_d, ax_e)) = plt.subplots(
+        3, 2, figsize=(10.25, 12.61), dpi=FIGURE_DPI, layout="none"
+    )
+    figure.subplots_adjust(
+        left=0.125, right=0.9, bottom=0.11, top=0.88, wspace=0.2, hspace=0.2
+    )
+    unused.set_visible(False)
+    axes = (ax_a, ax_b, ax_c, ax_d, ax_e)
+    _draw_panels(histories, axes)
+    for ax in axes:
+        ax.legend()
     for ax in (ax_d, ax_e):
         ax.set_xlabel("Iteration number $k$")
-    for ax in (ax_a, ax_b, ax_c, ax_d, ax_e):
-        ax.legend()
     return figure
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Reproduce the Douglas–Rachford convergence figure."
+        description="Reproduce the two Douglas–Rachford convergence figures."
     )
     parser.add_argument(
         "--output",
         type=Path,
         metavar="FILE",
-        help="Save the figure (e.g. figure.pdf or figure.png) and exit.",
+        help="Save both figures, e.g. plot.pdf gives plot_ab.pdf and plot_cde.pdf.",
     )
     args = parser.parse_args()
     if args.output:
         plt.switch_backend("Agg")
-    figure = make_figure(run_experiments())
+    figures = make_figures(run_experiments())
     if args.output:
-        figure.savefig(args.output)
-        plt.close(figure)
+        for figure, panels in zip(figures, ("ab", "cde"), strict=True):
+            filename = f"{args.output.stem}_{panels}{args.output.suffix}"
+            path = args.output.with_name(filename)
+            figure.savefig(path, dpi=FIGURE_DPI)
+            plt.close(figure)
     else:
         plt.show()
 
