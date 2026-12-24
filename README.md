@@ -41,7 +41,7 @@ Both panels plot the distance from $x^{(k)}$ to $\mathrm{Fix}T_{H,K}$ in red. Th
 | --- | --- | --- | --- | --- | --- |
 | (a) | $z=0$ (exceptional ray) | $(10,12,-30)$ | 2–10000 | $a/\log k$, $a\in\{1,0.5\}$ | `c` |
 | (b) | $y=0$ (flat face) | $(0.01,0,10000)$ | 1–26 | $\sqrt{k} b^{-\sqrt{k}}$, $b\in\{10,20,50\}$ | `de` |
-| (c) | $y=0$ (flat face) | $(0.01,0,10000)$ | 1–26 | $0.01 k^{-\rho}$, $\rho\in\{0.1,0.5,1\}$ | `de` |
+| (c) | $y=0$ (flat face) | $(0.01,0,10000)$ | 1–26 | $d_1 k^{-\rho}$, $\rho\in\{0.1,0.5,1\}$ | `de` |
 
 **Panel (a)** plots the distance from $x^{(k)}$ to $\mathrm{Fix}T_{H,K}$ in red. The comparison starts at $k=2$ because $\log 1=0$.
 
