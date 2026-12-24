@@ -24,7 +24,7 @@ Each figure starts at panel (a). The script appends the panel letters to the req
 Use `--output convergence.png` to save both figures as PNGs. Both export commands work in a headless session. To display both figures interactively, run `python cone_dr_experiments.py`. All four runs use fixed initial points and problem data defined in the script.
 ## Experiments
 
-Each step applies $T_{H,K}=\tfrac12(I+R_K R_H)$, where $R_C=2P_C-I$ and $P_C$ is the Euclidean projector onto $C$. In the code's coordinate order, $K_3$ is the epigraph of $(x,y)\mapsto\lVert(x,y)\rVert_3$, with height $z$. The closed exponential cone $K_{\exp}$ is the closure of $\\{(x,y,z)\mid y>0,\ y\exp(x/y)\le z \\}$.
+Each step applies $T_{H,K}=\tfrac12(I+R_K R_H)$, where $R_C=2P_C-I$ and $P_C$ is the Euclidean projector onto $C$. In the code's coordinate order, $K_3$ is the epigraph of $(x,y)\mapsto\lVert(x,y)\rVert_3$, with height $z$. The exponential cone $K_{\exp}$ is the closure of $\\{(x,y,z)\mid y>0,\ y\exp(x/y)\le z \\}$.
 
 ### First figure — the 3-cone
 
