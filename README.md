@@ -45,7 +45,7 @@ Both panels plot the distance from $x^{(k)}$ to $\mathrm{Fix}T_{H,K}$ in red. Th
 
 **Panel (a)** plots the distance from $x^{(k)}$ to $\mathrm{Fix}T_{H,K}$ in red. The comparison starts at $k=2$ because $\log 1=0$.
 
-**Panels (b) and (c)** compare the same trajectory with two families of curves. The red points give $d_k=\mathrm{dist}(x^{(k)},D)$ for $D=\{0\}\times[0,\infty)^2$. Both legends label this quantity as distance to $\mathrm{Fix}T_{H,K}$. For $H=\{y=0\}$, the full fixed-point set is $(-\infty,0]\times[0,\infty)^2$, and $D$ is its section at $x=0$. Note that panel (c) uses the computed $d_1\approx 0.00973$ as its prefactor, displayed as $0.01$ in the legend.
+**Panels (b) and (c)** compare the same trajectory with two families of curves. The red points give $d_k=\mathrm{dist}(x^{(k)},D)$ for $D=\{0\}\times[0,\infty)^2$. Both legends label this quantity as distance to $\mathrm{Fix}T_{H,K}$. For $H=\{y=0\}$, the full fixed-point set is $(-\infty,0]\times[0,\infty)^2$, and $D$ is its section at $x=0$. Note that comparison curves of panel (c) use the computed $d_1\approx 0.00973$ as their prefactors, displayed as $0.01$ in the legend.
 
 ## Inspect the numerical results
 
